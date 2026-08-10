@@ -67,7 +67,24 @@ def main() -> int:
     ser.reset_input_buffer()
 
     xch(ser, "bio ready", 0.4)
-    r = xch(ser, "bio clear", 1.2)
+    # Gene structs often print after CLEAR; give the console time to flush.
+    r = xch(ser, "bio clear", 1.5)
+    # Extra drain for late INFO lines (leds/lightgenes)
+    time.sleep(0.4)
+    extra = b""
+    idle = 0
+    while idle < 20:
+        if ser.in_waiting:
+            extra += ser.read(ser.in_waiting)
+            idle = 0
+        else:
+            time.sleep(0.05)
+            idle += 1
+    if extra:
+        late = extra.decode("utf-8", "replace")
+        for line in late.splitlines():
+            print("   ", line)
+        r = r + "\n" + late
     ser.close()
 
     pat = re.compile(

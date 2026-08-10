@@ -38,3 +38,10 @@ sao_spec.pdf
 # Optional local image dumps (keep curated screenshots in screens/ if needed)
 *_gray.png
 *_src_square.jpg
+
+# Local forge / smoke artifacts
+forge_test.png
+sealed_*.png
+watch.out
+watch.err
+

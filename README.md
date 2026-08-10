@@ -11,6 +11,8 @@ What actually works on a stock conference badge over USB serial:
 | `dump_genes.py` | Read diploid + phenotype from vault logs (`bio clear`) |
 | `forge_gamete.py` | Seal a max gamete QR with the published light key `k0` |
 | `remax.py` | Compact re-apply helper |
+| `apply_image.py` | Upload 128×128 (or any) image to the OLED |
+| `screens/` | Ready-made badge bitmaps we used live |
 
 Does **not** require developer mode and does **not** wipe `k0`.
 
@@ -93,19 +95,62 @@ Parses the diploid logged on `bio clear`.
 
 ---
 
-## Screen image (OLED)
+## Screen images (OLED)
 
-Official uploader: [bunnie/dc34-image](https://github.com/bunnie/dc34-image)
+The badge OLED is **128×128 monochrome**. Stock conference mode alternates the Defcon logo with your uploaded custom image.
+
+### Apply an image
+
+**Option A — this repo** (needs [bunnie/dc34-image](https://github.com/bunnie/dc34-image) installed or cloned as `./dc34-image/`):
+
+```bash
+pip install git+https://github.com/bunnie/dc34-image.git
+# or: git clone https://github.com/bunnie/dc34-image.git
+
+# Packaged bitmaps (already 128×128 1-bit — ready to slam)
+python apply_image.py screens/badge_screen_moon.png
+python apply_image.py screens/badge_screen_doom.png
+python apply_image.py screens/badge_screen_breed_or_bleed.png
+
+# Any photo/logo — auto resize + dither
+python apply_image.py myart.jpg --force
+
+# Explicit port
+python apply_image.py --port COM8 screens/badge_screen_wdl.png
+
+# Clear custom image
+python apply_image.py --clear
+```
+
+**Option B — upstream CLI:**
 
 ```bash
 pipx install git+https://github.com/bunnie/dc34-image.git
-dc34-image --port COM6 --image your.png --force   # any image → 128×128 B&W
+dc34-image --port COM6 --image screens/badge_screen_moon.png
+dc34-image --port COM6 --image whatever.png --force
 dc34-image --port COM6 --clear
 ```
 
-128×128 monochrome. Example badge bitmaps are under `screens/` (previews).
+Image upload uses the same USB serial as BadgeMu. Close other serial tools first.  
+**After upload, lights may drop — re-run:**
 
-After an image upload, re-run `apply_max_gene.py --crazy` if lights dropped.
+```bash
+python apply_max_gene.py --crazy
+```
+
+### Packaged screens (`screens/`)
+
+| File | What it is |
+|------|------------|
+| `badge_screen_moon.png` | **Edgerunners** moon date (David + Lucy, full scene) |
+| `badge_screen_doom.png` | Classic **DOOM** wordmark (converted logo) |
+| `badge_screen_wdl.png` | **Watch Dogs Legion** Steam logo convert |
+| `badge_screen_breed_or_bleed.png` | BREED OR BLEED + Tron grid type |
+| `badge_screen_hackers.png` | Hackers-movie terminal / skyline |
+| `badge_screen_max.png` | Simple DC34 MAX / HUMAN card |
+| `*_preview.png` | Easy-to-view previews (not required for upload) |
+
+Bitmaps named without `_preview` are the **exact files we pushed to badges** over serial.
 
 ---
 
@@ -180,7 +225,9 @@ remax.py
 watch_reapply_gene.py
 dump_genes.py
 forge_gamete.py
-keys/k0.txt            # published light key + attribution
+apply_image.py
+keys/k0.txt
+screens/                 # OLED bitmaps + previews            # published light key + attribution
 screens/               # example OLED previews
 requirements.txt
 ```
@@ -201,3 +248,5 @@ requirements.txt
 Tooling here is provided as-is for personal / DEF CON badge research.  
 Upstream firmware and assets remain under their respective licenses.  
 k0 redistributed only as already published with permission by nastea1/bunnie.
+
+

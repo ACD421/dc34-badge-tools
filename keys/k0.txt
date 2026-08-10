@@ -1,0 +1,4 @@
+# Global DC34 light-exchange key (AES-256-GCM-SIV).
+# Source: https://github.com/nastea1/dc34-gamete (published with bunnie's permission, Aug 2026)
+# Firmware check: sha256(k0) starts with dca9ea49
+7ad84ed0e00aec0499ede65615e1da517c0150230d2abc6ec7b566e621e740b3

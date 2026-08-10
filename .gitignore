@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local badge state / scans
+.badge_port
+sao_*.json
+*.log
+
+# Cloned upstream (not our code)
+dc34-api/
+dc34-console/
+dc34-vault/
+dc34-image/
+dc34-gamete/
+
+# Big / temp assets
+cp_src/
+doom_src/
+edgerunners_src/
+wdl_src/
+cloud_allon/
+cloud_solid_high/
+cloud_solid_low/
+ap3x.js
+app.js
+sao_spec.pdf
+
+# Optional local image dumps (keep curated screenshots in screens/ if needed)
+*_gray.png
+*_src_square.jpg

@@ -88,7 +88,11 @@ def main() -> int:
     ap.add_argument("--haploid", help="9 bytes hex (18 chars). default=max crazy")
     ap.add_argument("--type", type=int, default=0, help="badge_type byte (0=None avoids inbreeding)")
     ap.add_argument("--out", default=str(ROOT / "sealed_max_gamete.png"))
-    ap.add_argument("--max", action="store_true", help="use MAX_HAPLOID")
+    ap.add_argument(
+        "--max",
+        action="store_true",
+        help="use crazy max haploid (default when --haploid omitted)",
+    )
     args = ap.parse_args()
 
     k0 = load_k0()
@@ -102,6 +106,7 @@ def main() -> int:
     if args.haploid:
         hap = bytes.fromhex(args.haploid.replace(" ", ""))
     else:
+        # Default (and --max) = crazy max, same as apply_max_gene.py --crazy
         hap = MAX_HAPLOID
 
     ct = seal(k0, nonce, hap, args.type)

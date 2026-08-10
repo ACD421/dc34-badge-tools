@@ -45,3 +45,20 @@ sealed_*.png
 watch.out
 watch.err
 
+
+# Lab / con-floor scratch (local only — not public product)
+apply_cloud_sao.py
+max_everything.py
+insert_entropy.py
+fetch_reddit.py
+parse_ap3x*.py
+python3.cmd
+direct-led-patterns.js
+serial-protocol.js
+cloudgpio*.bin
+cloudsao*.bin
+colorkernel.bin
+gpiosample.bin
+i2cscan*.bin
+solidall.bin
+/badge_screen_*.png

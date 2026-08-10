@@ -33,7 +33,21 @@ MAX_HAPLOID = bytes([0x0F, 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0x00, 0x00])
 
 
 def load_k0() -> bytes:
-    k0 = bytes.fromhex(K0_PATH.read_text().strip())
+    """Load AES-256 key from keys/k0.txt (hex line; # comments allowed)."""
+    hex_parts: list[str] = []
+    for line in K0_PATH.read_text(encoding="utf-8").splitlines():
+        line = line.split("#", 1)[0].strip()
+        if not line:
+            continue
+        hex_parts.append("".join(line.split()))
+    if not hex_parts:
+        raise SystemExit(f"no hex key found in {K0_PATH}")
+    try:
+        k0 = bytes.fromhex("".join(hex_parts))
+    except ValueError as e:
+        raise SystemExit(f"invalid hex in {K0_PATH}: {e}") from e
+    if len(k0) != 32:
+        raise SystemExit(f"k0 must be 32 bytes, got {len(k0)}")
     h = hashlib.sha256(k0).hexdigest()
     if not h.startswith(EXPECTED_HASH_PREFIX):
         raise SystemExit(f"k0 hash {h[:8]} != expected prefix {EXPECTED_HASH_PREFIX}")

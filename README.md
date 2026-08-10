@@ -8,7 +8,7 @@ What actually works on a stock conference badge over USB serial:
 |------|---------|
 | `apply_max_gene.py` | **Main tool** — install BadgeMu BIO + force max/crazy light phenotype |
 | `watch_reapply_gene.py` | Re-apply max gene every time the badge enumerates on USB |
-| `dump_genes.py` | Read diploid + phenotype from vault logs (`bio clear`) |
+| `dump_genes.py` | Read diploid + phenotype from vault logs (`bio clear`), then re-apply max gene |
 | `forge_gamete.py` | Seal a max gamete QR with the published light key `k0` |
 | `remax.py` | Compact re-apply helper |
 | `apply_image.py` | Upload 128×128 (or any) image to the OLED |
@@ -87,11 +87,14 @@ BadgeMu is a thin bridge into the **official lightgenes** renderer. ColorKernel 
 
 ```bash
 python dump_genes.py
-# then restore lights:
-python apply_max_gene.py --crazy
+# auto-detect port:
+python dump_genes.py --port COM6
+
+# dump only — leave stock vault phenotype (no BadgeMu restore)
+python dump_genes.py --no-restore
 ```
 
-Parses the diploid logged on `bio clear`.
+`bio clear` is required to surface the vault diploid in the console log; that also **evicts BadgeMu**. By default the script then runs `apply_max_gene.py --crazy` so max lights come back. Use `--no-restore` if you want the stock phenotype left on.
 
 ---
 

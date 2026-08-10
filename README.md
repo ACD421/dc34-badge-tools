@@ -179,10 +179,12 @@ Firmware check: `sha256(k0)` starts with `dca9ea49`.
 
 ```bash
 python forge_gamete.py --phase1-b45 "...." --out sealed_max_gamete.png
-python forge_gamete.py --max --nonce <24 hex chars> --out sealed_max_gamete.png
+python forge_gamete.py --nonce <24 hex chars> --out sealed_max_gamete.png
+# --max is optional (default haploid is already crazy max)
 ```
 
-Default haploid matches `--crazy`. Use **badge type = none** when breeding to avoid inbreeding mutation.
+Default haploid matches `apply_max_gene.py --crazy` (`0f ff ff ff ff 00 ff 00 00`).  
+Default `--type 0` = badge type **none** (avoids inbreeding mutation).
 
 See `GAMETE_HOWTO.md` and the upstream workbench.
 
